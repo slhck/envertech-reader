@@ -1,0 +1,22 @@
+# Run detached:
+#   docker compose up -d --build
+#
+# Port 48889 is bound on 0.0.0.0 so it is reachable on:
+#   - localhost:48889 from this machine
+#   - <tailscale-ip-of-this-machine>:48889 from your tailnet
+#
+# Data lives in the named volume `envertech-data` so it survives restarts.
+
+services:
+  envertech:
+    build: .
+    container_name: envertech-reader
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "48889:48889"
+    volumes:
+      - envertech-data:/data
+
+volumes:
+  envertech-data:
